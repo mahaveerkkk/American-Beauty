@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Beauty Salons | Luxury Hair Studio — NYC</title>
+  <meta name="description" content="Premium hair salon in NYC Financial District. Balayage, Keratin, Color & more. Book online instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <span>A</span><span>B</span>
+    </div>
+    <p>American Beauty Salons</p>
+    <div class="loader-line"><div class="loader-progress"></div></div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"><i class="fa fa-times"></i></button>
+    <div class="modal-top">
+      <div class="modal-service-img">
+        <img id="modalServiceImg" src="" alt="" />
+      </div>
+      <div class="modal-service-info">
+        <span class="modal-label">You're booking</span>
+        <h3 id="modalServiceName">Balayage & Highlights</h3>
+        <div class="modal-meta">
+          <span id="modalServicePrice"><i class="fa fa-tag"></i> From $180</span>
+          <span id="modalServiceTime"><i class="fa fa-clock"></i> 2–4 hrs</span>
+        </div>
+      </div>
+    </div>
+    <form id="bookingForm" class="modal-form">
+      <div class="mf-group">
+        <label for="bName">Full Name</label>
+        <input type="text" id="bName" placeholder="Your full name" required />
+      </div>
+      <div class="mf-group">
+        <label for="bPhone">Phone / WhatsApp</label>
+        <input type="tel" id="bPhone" placeholder="+1 or international number" required />
+      </div>
+      <div class="mf-group">
+        <label for="bEmail">Email Address</label>
+        <input type="email" id="bEmail" placeholder="your@email.com" required />
+      </div>
+      <button type="submit" class="btn-modal-submit">
+        <span>Confirm Booking</span>
+        <i class="fa fa-arrow-right"></i>
+      </button>
+      <p class="modal-note">We'll contact you within 1 hour to confirm your appointment time.</p>
+    </form>
+    <div class="modal-success" id="modalSuccess">
+      <div class="ms-icon"><i class="fa fa-check"></i></div>
+      <h3>You're all set! 🎉</h3>
+      <p>We've received your request for <strong id="successService">Balayage</strong>. Our team will reach out shortly.</p>
+      <button class="btn-ghost-sm" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-main">American Beauty</span>
+      <span class="logo-sub">Salons · New York City</span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-btn" id="langBtn">
+        <i class="fa fa-globe"></i>
+        <span id="langLabel">EN</span>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-item active" data-lang="en">🇺🇸 English</div>
+          <div class="lang-item" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-item" data-lang="zh">🇨🇳 中文</div>
+          <div class="lang-item" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-item" data-lang="hi">🇮🇳 हिंदी</div>
+        </div>
+      </div>
+      <button class="nav-book-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-media">
+    <img
+      src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1600&q=85&fit=crop"
+      alt="Luxury salon interior"
+      class="hero-photo"
+    />
+    <div class="hero-veil"></div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-pill reveal">📍 100 William St · Financial District, NYC</div>
+    <h1 class="hero-h1 reveal">Where Beauty<br/><em>Meets Luxury</em></h1>
+    <p class="hero-p reveal" id="heroDesc">Premium hair experiences for the modern New Yorker — and visitors from around the world.</p>
+    <div class="hero-btns reveal">
+      <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        View Services <i class="fa fa-arrow-down"></i>
+      </button>
+      <a href="https://wa.me/12125550192" class="btn-outline" target="_blank">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+    <div class="hero-numbers reveal">
+      <div class="hn-item"><strong>15+</strong><span>Years in NYC</span></div>
+      <div class="hn-sep"></div>
+      <div class="hn-item"><strong>4,800+</strong><span>Happy Clients</span></div>
+      <div class="hn-sep"></div>
+      <div class="hn-item"><strong>⭐ 4.9</strong><span>Google Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-ball"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>✦ Walk-Ins Welcome</span>
+    <span>✦ Open Daily 11AM–9PM</span>
+    <span>✦ International Clients Welcome</span>
+    <span>✦ Multilingual Staff</span>
+    <span>✦ No Account Needed to Book</span>
+    <span>✦ Free Consultation</span>
+    <span>✦ Walk-Ins Welcome</span>
+    <span>✦ Open Daily 11AM–9PM</span>
+    <span>✦ International Clients Welcome</span>
+    <span>✦ Multilingual Staff</span>
+    <span>✦ No Account Needed to Book</span>
+    <span>✦ Free Consultation</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" id="svcTag">Our Services</span>
+      <h2 class="sec-h2" id="svcTitle">Choose Your <em>Experience</em></h2>
+      <p class="sec-p" id="svcDesc">Select a service below to book your appointment. All services include a complimentary consultation.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc-card reveal" data-name="Balayage & Highlights" data-price="From $180" data-time="2–4 hrs" data-img="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fit=crop" alt="Balayage" loading="lazy" />
+          <div class="svc-badge">Most Popular</div>
+        </div>
+        <div class="svc-body">
+          <h3>Balayage & Highlights</h3>
+          <p>Sun-kissed natural color hand-painted by our master colorists. Airtouch, Babylights & full balayage available.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $180</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 2–4 hrs</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Keratin Treatment" data-price="From $250" data-time="2–3 hrs" data-img="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&fit=crop" alt="Keratin Treatment" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Keratin Treatment</h3>
+          <p>Achieve silky-smooth, frizz-free hair for months. Premium Brazilian Keratin using only professional-grade products.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $250</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 2–3 hrs</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Hair Botox" data-price="From $220" data-time="2–3 hrs" data-img="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80&fit=crop" alt="Hair Botox" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Hair Botox</h3>
+          <p>Deeply nourishing treatment that restores shine, eliminates frizz and repairs damaged hair from root to tip.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $220</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 2–3 hrs</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Color & Correction" data-price="From $120" data-time="1–5 hrs" data-img="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80&fit=crop" alt="Color & Correction" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Color & Correction</h3>
+          <p>From vivid fashion colors to precise corrective color work. Our colorists specialize in complex transformations.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $120</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 1–5 hrs</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Blowout & Styling" data-price="From $75" data-time="45–90 min" data-img="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80&fit=crop" alt="Blowout & Styling" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Blowout & Styling</h3>
+          <p>Perfect for events, meetings, or everyday luxury. Our stylists create stunning blowouts that last for days.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $75</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 45–90 min</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Haircut & Trim" data-price="From $60" data-time="45–60 min" data-img="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80&fit=crop" alt="Haircut & Trim" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Haircut & Trim</h3>
+          <p>Precision cuts for men and women. Includes a relaxing scalp massage, wash and professional blow-dry finish.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $60</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 45–60 min</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Relaxing & Perms" data-price="From $150" data-time="2–4 hrs" data-img="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&fit=crop" alt="Relaxing & Perms" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Relaxing & Perms</h3>
+          <p>Transform your hair texture with professional relaxing, digital perms and permanent wave treatments.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $150</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 2–4 hrs</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" data-name="Men's Grooming" data-price="From $55" data-time="30–60 min" data-img="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80&fit=crop">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80&fit=crop" alt="Men's Grooming" loading="lazy" />
+        </div>
+        <div class="svc-body">
+          <h3>Men's Grooming</h3>
+          <p>Classic and modern cuts, beard shaping, and scalp treatments. Look sharp for every occasion.</p>
+          <div class="svc-footer">
+            <div class="svc-info">
+              <span class="svc-price">From $55</span>
+              <span class="svc-time"><i class="fa fa-clock"></i> 30–60 min</span>
+            </div>
+            <button class="btn-book-svc">Book Now <i class="fa fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section section-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Our Work</span>
+      <h2 class="sec-h2">The <em>Transformations</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item tall reveal">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80&fit=crop" alt="Balayage transformation" loading="lazy"/>
+        <div class="g-label">Balayage</div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=80&fit=crop" alt="Hair color" loading="lazy"/>
+        <div class="g-label">Color</div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500&q=80&fit=crop" alt="Blowout" loading="lazy"/>
+        <div class="g-label">Blowout</div>
+      </div>
+      <div class="g-item wide reveal">
+        <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=800&q=80&fit=crop" alt="Salon interior" loading="lazy"/>
+        <div class="g-label">Our Salon</div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=80&fit=crop" alt="Keratin" loading="lazy"/>
+        <div class="g-label">Keratin</div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500&q=80&fit=crop" alt="Haircut" loading="lazy"/>
+        <div class="g-label">Haircut</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">The Artists</span>
+      <h2 class="sec-h2">Meet Our <em>Stylists</em></h2>
+      <p class="sec-p">Our internationally trained team brings decades of expertise and a passion for transformative beauty.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-img">
+          <img src="stylist.png" alt="Elena Marchetti" loading="lazy"/>
+          <div class="team-overlay">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Elena Marchetti</h3>
+          <span>Master Colorist · 12 yrs</span>
+          <div class="team-stars">★★★★★ 4.9</div>
+          <p>Specialist in Balayage & European coloring. Trained in Milan & NYC.</p>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80&fit=crop&crop=face" alt="Sofia Rodriguez" loading="lazy"/>
+          <div class="team-overlay">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Sofia Rodriguez</h3>
+          <span>Keratin Specialist · 8 yrs</span>
+          <div class="team-stars">★★★★★ 4.8</div>
+          <p>Expert in smoothing treatments & Hair Botox. Fluent in English & Spanish.</p>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80&fit=crop&crop=face" alt="Lisa Chen" loading="lazy"/>
+          <div class="team-overlay">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Lisa Chen</h3>
+          <span>Precision Stylist · 10 yrs</span>
+          <div class="team-stars">★★★★★ 4.9</div>
+          <p>Modern haircut specialist for men & women. Speaks English & Mandarin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section section-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Client Love</span>
+      <h2 class="sec-h2">What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The best salon experience I've had in New York. Elena completely transformed my hair — I couldn't stop staring at myself!"</p>
+        <div class="reviewer">
+          <div class="reviewer-av">JL</div>
+          <div>
+            <strong>Jessica L.</strong>
+            <span>🇨🇦 Toronto · Balayage</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card featured reveal">
+        <div class="stars">★★★★★</div>
+        <p>"As a tourist visiting NYC, finding this salon was a blessing. The online booking was seamless and my keratin came out absolutely perfect!"</p>
+        <div class="reviewer">
+          <div class="reviewer-av">MF</div>
+          <div>
+            <strong>Marie F.</strong>
+            <span>🇫🇷 Paris · Keratin</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I've been coming for 3 years. The consistency, skill, and warm atmosphere — there's no place like it in the Financial District!"</p>
+        <div class="reviewer">
+          <div class="reviewer-av">RS</div>
+          <div>
+            <strong>Riya S.</strong>
+            <span>🇺🇸 New York · Color</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-bar reveal">
+      <div class="tb-item"><i class="fab fa-google"></i><span>4.9 Google</span></div>
+      <div class="tb-div"></div>
+      <div class="tb-item"><i class="fab fa-yelp"></i><span>4.8 Yelp</span></div>
+      <div class="tb-div"></div>
+      <div class="tb-item"><i class="fa fa-users"></i><span>4,800+ Clients</span></div>
+      <div class="tb-div"></div>
+      <div class="tb-item"><i class="fa fa-award"></i><span>15 Years in NYC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip">
+  <div class="as-left">
+    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800&q=80&fit=crop" alt="Salon interior" loading="lazy"/>
+  </div>
+  <div class="as-right">
+    <span class="sec-tag">About Us</span>
+    <h2 class="sec-h2">Affordable <em>Luxury</em><br/>Since 2009</h2>
+    <p>Nestled in NYC's Financial District, American Beauty Salons was founded with a single vision — to make world-class hair care accessible to everyone, from Wall Street executives to international visitors discovering New York for the first time.</p>
+    <p>Our multilingual team speaks English, Spanish, Russian, Mandarin and more — so you'll always feel at home.</p>
+    <div class="as-pills">
+      <span><i class="fa fa-globe"></i> International Welcome</span>
+      <span><i class="fa fa-subway"></i> 2 min from Wall St</span>
+      <span><i class="fa fa-credit-card"></i> All Cards Accepted</span>
+      <span><i class="fab fa-apple-pay"></i> Apple & Google Pay</span>
+    </div>
+    <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+      Book a Service <i class="fa fa-arrow-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Find Us</span>
+      <h2 class="sec-h2">Visit Our <em>Salon</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fa fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Address</h4>
+            <p>100 William Street, New York, NY 10038<br/><small>Financial District, Manhattan</small></p>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fa fa-clock"></i></div>
+          <div>
+            <h4>Hours</h4>
+            <p>Monday – Friday: 11AM – 9PM<br/>Saturday – Sunday: 11AM – 8PM</p>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fa fa-phone"></i></div>
+          <div>
+            <h4>Phone & WhatsApp</h4>
+            <p>+1 (212) 555-0192</p>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fa fa-subway"></i></div>
+          <div>
+            <h4>Subway</h4>
+            <p>Lines 2, 3 → Wall St Station<br/>Lines 4, 5 → Fulton St (2 min walk)</p>
+          </div>
+        </div>
+        <div class="ci-socials">
+          <a href="#" class="ci-soc" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="ci-soc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="ci-soc" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/12125550192" class="ci-soc" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.348!2d-74.009!3d40.707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a2165c2e9%3A0x0!2s100+William+St%2C+New+York%2C+NY+10038!5e0!3m2!1sen!2sus!4v1"
+          allowfullscreen="" loading="lazy" title="Salon Location"
+        ></iframe>
+        <div class="map-pin-label">
+          <i class="fa fa-map-marker-alt"></i> American Beauty Salons
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:1rem;">
+          <span class="logo-main">American Beauty</span>
+          <span class="logo-sub">Salons · New York City</span>
+        </div>
+        <p>Premium hair care for men and women in the heart of NYC's Financial District. International clients always welcome.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/12125550192" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Balayage & Highlights</li>
+          <li>Keratin Treatment</li>
+          <li>Hair Botox</li>
+          <li>Color & Correction</li>
+          <li>Blowout & Styling</li>
+          <li>Haircut & Trim</li>
+          <li>Men's Grooming</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Visit Us</h5>
+        <ul>
+          <li><i class="fa fa-map-marker-alt"></i> 100 William St, NY 10038</li>
+          <li><i class="fa fa-clock"></i> Daily · 11AM – 9PM</li>
+          <li><i class="fa fa-phone"></i> +1 (212) 555-0192</li>
+          <li><i class="fa fa-envelope"></i> hello@americanbeauty.nyc</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Book Now</h5>
+        <p style="font-size:0.87rem;color:#888;margin-bottom:1.2rem;line-height:1.7;">Reserve your appointment online in under 2 minutes. No account needed.</p>
+        <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+          Browse Services <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 American Beauty Salons · 100 William St, New York, NY 10038</p>
+      <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/12125550192" class="fab-wa" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<button class="fab-book" id="fabBook" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+  <i class="fa fa-calendar-check"></i> Book
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
